@@ -10,5 +10,5 @@
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/Flower7C3/homeassistant-software-stack-releases/issues",
-  "version": "2.0.3"
+  "version": "2.0.4"
 }
