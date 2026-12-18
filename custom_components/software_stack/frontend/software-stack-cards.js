@@ -1054,7 +1054,7 @@ window.customStrategies.push({
   description:
     "Six stack columns (PHP, Drupal, Node.js, MariaDB, Apache, Nginx), always expanded.",
   documentationURL:
-    "https://github.com/Flower7C3/homeassistant-stack-releases#dashboard",
+    "https://github.com/Flower7C3/homeassistant-software-stack-releases#dashboard",
   strategyType: "dashboard",
 });
 
@@ -1066,7 +1066,7 @@ window.customCards.push(
     description: "All stack platforms — accordion with EOL-aware version tiles",
     preview: true,
     documentationURL:
-      "https://github.com/Flower7C3/homeassistant-stack-releases",
+      "https://github.com/Flower7C3/homeassistant-software-stack-releases",
   },
   {
     type: "software-stack-platform",
@@ -1074,6 +1074,6 @@ window.customCards.push(
     description: "Single stack component (PHP, MariaDB, Nginx, …)",
     preview: true,
     documentationURL:
-      "https://github.com/Flower7C3/homeassistant-stack-releases",
+      "https://github.com/Flower7C3/homeassistant-software-stack-releases",
   }
 );
