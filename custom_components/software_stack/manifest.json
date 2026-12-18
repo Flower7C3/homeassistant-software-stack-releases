@@ -1,11 +1,11 @@
 {
   "domain": "software_stack",
   "name": "Software stack versions",
-  "categories": ["diagnostics"],
+  "categories": ["local_services"],
   "codeowners": ["@Flower7C3"],
   "config_flow": true,
-  "dependencies": ["http", "lovelace"],
   "connectivity": ["cloud"],
+  "dependencies": ["http", "lovelace"],
   "documentation": "https://github.com/Flower7C3/homeassistant-software-stack-releases",
   "integration_type": "service",
   "iot_class": "cloud_polling",
