@@ -1,4 +1,4 @@
-DOMAIN := stack_releases
+DOMAIN := software_stack
 SRC := custom_components/$(DOMAIN)/
 MANIFEST := $(SRC)manifest.json
 BUMP := scripts/bump_manifest.py
@@ -18,7 +18,7 @@ release:
 	@ver=$$(python3 -c "import json; print(json.load(open('$(MANIFEST)'))['version'])"); \
 	git add "$(MANIFEST)"; \
 	git commit -m "chore: release $$ver"; \
-	git tag -a "$$ver" -m "Wersje oprogramowania $$ver"
+	git tag -a "$$ver" -m "software_stack $$ver"
 
 publish:
 	@ver=$$(python3 -c "import json; print(json.load(open('$(MANIFEST)'))['version'])"); \

@@ -18,7 +18,7 @@ from .fetchers import fetch_all_tracks
 _LOGGER = logging.getLogger(__name__)
 
 
-class StackReleasesCoordinator(DataUpdateCoordinator[dict[str, Any]]):
+class SoftwareStackCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     """Aggregates release info for configured tracks."""
 
     def __init__(

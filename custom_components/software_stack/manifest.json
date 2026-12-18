@@ -1,13 +1,14 @@
 {
-  "domain": "stack_releases",
-  "name": "Wersje oprogramowania",
+  "domain": "software_stack",
+  "name": "Software stack versions",
   "categories": ["diagnostics"],
   "codeowners": ["@Flower7C3"],
   "config_flow": true,
+  "dependencies": ["http", "lovelace"],
   "connectivity": ["cloud"],
   "documentation": "https://github.com/Flower7C3/homeassistant-stack-releases",
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/Flower7C3/homeassistant-stack-releases/issues",
-  "version": "1.0.0"
+  "version": "2.0.2"
 }

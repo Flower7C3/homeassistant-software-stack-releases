@@ -1,0 +1,51 @@
+{
+  "title": "Software stack versions",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Software stack versions",
+        "description": "Runtimes, CMS, databases, and web servers: PHP, Drupal, Node.js, MariaDB, Apache, and Nginx. Release lines from endoflife.date (including EOL); version numbers from upstream feeds.",
+        "data": {
+          "tracks": "Platforms"
+        }
+      }
+    },
+    "error": {
+      "no_tracks": "Select at least one platform."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "description": "Toggle stack components or change how often Home Assistant polls for updates.",
+        "data": {
+          "tracks": "Platforms",
+          "scan_interval": "Update interval (seconds, 3600–86400)"
+        }
+      }
+    },
+    "error": {
+      "no_tracks": "Select at least one platform."
+    }
+  },
+  "selector": {
+    "tracks": {
+      "options": {
+        "php": "PHP — all minor branches (endoflife.date, including EOL)",
+        "drupal": "Drupal — all minor lines (endoflife.date + Packagist, including EOL)",
+        "nodejs": "Node.js — stable release lines (nodejs.org)",
+        "mariadb": "MariaDB — minor lines (endoflife.date + mariadb.org)",
+        "apache": "Apache HTTP Server — minor lines (endoflife.date + apache.org)",
+        "nginx": "Nginx — minor lines (endoflife.date + nginx.org)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "release_date": {
+        "name": "Release date"
+      }
+    }
+  }
+}

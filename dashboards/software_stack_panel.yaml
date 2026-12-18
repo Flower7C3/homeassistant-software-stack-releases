@@ -1,0 +1,5 @@
+# Ustawienia → Panele → Dodaj panel → „Wersje stacku” / Software stack versions
+# lub import tego pliku (YAML ze strategią).
+strategy:
+  type: custom:software-stack
+  # stacks: [php, drupal, node]  # opcjonalnie: podzbiór i kolejność

@@ -1,0 +1,51 @@
+{
+  "title": "Wersje stacku",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Wersje stacku",
+        "description": "Runtime, CMS, bazy i serwery WWW: PHP, Drupal, Node.js, MariaDB, Apache, Nginx. Linie wersji z endoflife.date (również po EOL); numery wydań z oficjalnych źródeł.",
+        "data": {
+          "tracks": "Platformy"
+        }
+      }
+    },
+    "error": {
+      "no_tracks": "Wybierz co najmniej jedną platformę."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opcje",
+        "description": "Włącz lub wyłącz komponenty stacku albo zmień częstotliwość odświeżania.",
+        "data": {
+          "tracks": "Platformy",
+          "scan_interval": "Odświeżanie (sekundy, 3600–86400)"
+        }
+      }
+    },
+    "error": {
+      "no_tracks": "Wybierz co najmniej jedną platformę."
+    }
+  },
+  "selector": {
+    "tracks": {
+      "options": {
+        "php": "PHP — wszystkie gałęzie minor (endoflife.date, także EOL)",
+        "drupal": "Drupal — wszystkie linie minor (endoflife.date + Packagist, także EOL)",
+        "nodejs": "Node.js — stabilne linie (nodejs.org)",
+        "mariadb": "MariaDB — linie minor (endoflife.date + mariadb.org)",
+        "apache": "Apache HTTP Server — linie minor (endoflife.date + apache.org)",
+        "nginx": "Nginx — linie minor (endoflife.date + nginx.org)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "release_date": {
+        "name": "Data wydania"
+      }
+    }
+  }
+}

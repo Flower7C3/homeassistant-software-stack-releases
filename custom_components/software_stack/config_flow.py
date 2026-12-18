@@ -1,4 +1,4 @@
-"""Config flow — multi-select PHP / Drupal / Node tracks."""
+"""Config flow — multi-select stack platforms (EOL release lines)."""
 
 from __future__ import annotations
 
@@ -17,24 +17,30 @@ from .const import (
     DEFAULT_TRACKS,
     DOMAIN,
     TRACK_DEFINITIONS,
+    UMBRELLA_TRACKS,
 )
 
 
-def _tracks_selector(default: list[str] | None = None) -> selector.SelectSelector:
-    options = [
-        {"value": tid, "label": TRACK_DEFINITIONS[tid]["label"]}
-        for tid in DEFAULT_TRACKS
-    ]
+def _normalize_tracks(raw: list[str] | None) -> list[str]:
+    if not raw:
+        return []
+    return [t for t in raw if t in UMBRELLA_TRACKS]
+
+
+def _tracks_selector() -> selector.SelectSelector:
     return selector.SelectSelector(
         selector.SelectSelectorConfig(
-            options=options,
+            options=[
+                {"value": tid, "label": TRACK_DEFINITIONS[tid]["label"]}
+                for tid in DEFAULT_TRACKS
+            ],
             multiple=True,
             mode=selector.SelectSelectorMode.LIST,
         )
     )
 
 
-class StackReleasesConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
+class SoftwareStackConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """Handle config flow."""
 
     VERSION = CONFIG_ENTRY_VERSION
@@ -50,7 +56,7 @@ class StackReleasesConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 await self.async_set_unique_id(DOMAIN)
                 self._abort_if_unique_id_configured()
                 return self.async_create_entry(
-                    title="Wersje oprogramowania",
+                    title="Software stack versions",
                     data={CONF_TRACKS: tracks},
                     options={"scan_interval": DEFAULT_SCAN_INTERVAL},
                 )
@@ -70,11 +76,11 @@ class StackReleasesConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     @callback
     def async_get_options_flow(
         config_entry: config_entries.ConfigEntry,
-    ) -> StackReleasesOptionsFlow:
-        return StackReleasesOptionsFlow(config_entry)
+    ) -> SoftwareStackOptionsFlow:
+        return SoftwareStackOptionsFlow(config_entry)
 
 
-class StackReleasesOptionsFlow(config_entries.OptionsFlow):
+class SoftwareStackOptionsFlow(config_entries.OptionsFlow):
     """Options: tracks + scan interval."""
 
     def __init__(self, config_entry: config_entries.ConfigEntry) -> None:
@@ -85,9 +91,9 @@ class StackReleasesOptionsFlow(config_entries.OptionsFlow):
     ) -> FlowResult:
         errors: dict[str, str] = {}
         entry = self._config_entry
-        current_tracks = list(
-            entry.options.get(CONF_TRACKS) or entry.data.get(CONF_TRACKS, [])
-        )
+        current_tracks = _normalize_tracks(
+            list(entry.options.get(CONF_TRACKS) or entry.data.get(CONF_TRACKS, []))
+        ) or list(DEFAULT_TRACKS)
         current_interval = int(
             entry.options.get("scan_interval", DEFAULT_SCAN_INTERVAL)
         )
@@ -112,9 +118,7 @@ class StackReleasesOptionsFlow(config_entries.OptionsFlow):
 
         schema = vol.Schema(
             {
-                vol.Required(CONF_TRACKS, default=current_tracks): _tracks_selector(
-                    current_tracks
-                ),
+                vol.Required(CONF_TRACKS, default=current_tracks): _tracks_selector(),
                 vol.Required(
                     "scan_interval",
                     default=current_interval,

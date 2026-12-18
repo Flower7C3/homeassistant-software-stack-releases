@@ -1,0 +1,30 @@
+title: Wersje stacku
+views:
+  - title: Przegląd
+    path: stack
+    icon: mdi:tag-multiple-outline
+    cards:
+      - type: custom:software-stack-hub
+        expand_all: true
+        remember_expanded: true
+  - title: PHP
+    path: stack-php
+    icon: mdi:language-php
+    subview: true
+    cards:
+      - type: custom:software-stack-platform
+        stack: php
+  - title: Drupal
+    path: stack-drupal
+    icon: mdi:drupal
+    subview: true
+    cards:
+      - type: custom:software-stack-platform
+        stack: drupal
+  - title: Node.js
+    path: stack-node
+    icon: mdi:nodejs
+    subview: true
+    cards:
+      - type: custom:software-stack-platform
+        stack: node
