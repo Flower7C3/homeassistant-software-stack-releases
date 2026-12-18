@@ -1,0 +1,30 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Software versions",
+        "description": "Select PHP branches, Drupal major versions, and Node.js lines to track.",
+        "data": {
+          "tracks": "Tracked releases"
+        }
+      }
+    },
+    "error": {
+      "no_tracks": "Select at least one item."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "tracks": "Tracked releases",
+          "scan_interval": "Refresh interval (seconds, 3600–86400)"
+        }
+      }
+    },
+    "error": {
+      "no_tracks": "Select at least one item."
+    }
+  }
+}

@@ -1,0 +1,78 @@
+title: Wersje oprogramowania
+views:
+  - title: PHP
+    path: stack-php
+    cards:
+      - type: entities
+        title: PHP
+        show_header_toggle: false
+        state_color: false
+        entities:
+          - entity: sensor.stack_php_8_1
+            name: PHP 8.1
+            secondary_info: attribute
+            secondary_attribute: release_date
+          - entity: sensor.stack_php_8_2
+            name: PHP 8.2
+            secondary_info: attribute
+            secondary_attribute: release_date
+          - entity: sensor.stack_php_8_3
+            name: PHP 8.3
+            secondary_info: attribute
+            secondary_attribute: release_date
+          - entity: sensor.stack_php_8_4
+            name: PHP 8.4
+            secondary_info: attribute
+            secondary_attribute: release_date
+          - entity: sensor.stack_php_8_5
+            name: PHP 8.5
+            secondary_info: attribute
+            secondary_attribute: release_date
+          - entity: sensor.stack_php_8_6
+            name: PHP 8.6
+            secondary_info: attribute
+            secondary_attribute: release_date
+  - title: Drupal
+    path: stack-drupal
+    cards:
+      - type: entities
+        title: Drupal
+        show_header_toggle: false
+        entities:
+          - entity: sensor.stack_drupal_10
+            secondary_info: attribute
+            secondary_attribute: release_date
+          - entity: sensor.stack_drupal_11
+            secondary_info: attribute
+            secondary_attribute: release_date
+          - entity: sensor.stack_drupal_12
+            secondary_info: attribute
+            secondary_attribute: release_date
+  - title: Node.js
+    path: stack-node
+    cards:
+      - type: entities
+        title: Node.js
+        show_header_toggle: false
+        entities:
+          - entity: sensor.stack_node_latest
+            secondary_info: attribute
+            secondary_attribute: release_date
+          - entity: sensor.stack_node_lts
+            secondary_info: attribute
+            secondary_attribute: release_date
+          - entity: sensor.stack_node_18
+            secondary_info: attribute
+            secondary_attribute: release_date
+          - entity: sensor.stack_node_20
+            secondary_info: attribute
+            secondary_attribute: release_date
+          - entity: sensor.stack_node_22
+            secondary_info: attribute
+            secondary_attribute: release_date
+          - entity: sensor.stack_node_24
+            secondary_info: attribute
+            secondary_attribute: release_date
+          - entity: sensor.stack_node_26
+            secondary_info: attribute
+            secondary_attribute: release_date

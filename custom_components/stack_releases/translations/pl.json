@@ -1,0 +1,30 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Wersje oprogramowania",
+        "description": "Wybierz gałęzie PHP, wersje Drupal i linie Node.js do śledzenia.",
+        "data": {
+          "tracks": "Śledzone wersje"
+        }
+      }
+    },
+    "error": {
+      "no_tracks": "Wybierz co najmniej jedną pozycję."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opcje",
+        "data": {
+          "tracks": "Śledzone wersje",
+          "scan_interval": "Odświeżanie (sekundy, 3600–86400)"
+        }
+      }
+    },
+    "error": {
+      "no_tracks": "Wybierz co najmniej jedną pozycję."
+    }
+  }
+}
