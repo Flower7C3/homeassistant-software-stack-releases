@@ -1,5 +1,5 @@
 DOMAIN := software_stack
-NAME := "Software stack versions"
+NAME := Software stack versions
 SRC := custom_components/$(DOMAIN)/
 MANIFEST := $(SRC)manifest.json
 BUMP := scripts/bump_manifest.py
