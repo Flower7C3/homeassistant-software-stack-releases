@@ -42,4 +42,9 @@ publish:
 	@ver=$$(python3 -c "import json; print(json.load(open('$(MANIFEST)'))['version'])"); \
 	git rev-parse -q --verify "refs/tags/$$ver" >/dev/null || (echo "No tag $$ver — run: make release"; exit 1); \
 	git push origin main; \
-	git push origin "$$ver"
+	git push origin "$$ver"; \
+	if gh release view "$$ver" >/dev/null 2>&1; then \
+		echo "GitHub release $$ver already exists."; \
+	else \
+		gh release create "$$ver" --title "Software stack versions $$ver" --generate-notes; \
+	fi
