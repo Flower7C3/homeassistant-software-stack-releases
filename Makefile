@@ -1,4 +1,5 @@
 DOMAIN := software_stack
+NAME := "Software stack versions"
 SRC := custom_components/$(DOMAIN)/
 MANIFEST := $(SRC)manifest.json
 BUMP := scripts/bump_manifest.py
@@ -12,7 +13,7 @@ help:
 	@echo "make version                  manifest version ($(VERSION))"
 	@echo "make bump-patch|minor|major   bump manifest.json only"
 	@echo "make release [RELEASE=patch]  bump + git commit + annotated tag (no push)"
-	@echo "make publish                  git push main + push current manifest version tag"
+	@echo "make publish                  git push main + push current manifest version tag + create release"
 
 version:
 	@echo $(VERSION)
@@ -35,7 +36,7 @@ release:
 	@ver=$$(python3 -c "import json; print(json.load(open('$(MANIFEST)'))['version'])"); \
 	git add "$(MANIFEST)"; \
 	git commit -m "chore: release $$ver"; \
-	git tag -a "$$ver" -m "Software stack versions $$ver"; \
+	git tag -a "$$ver" -m "$(NAME) $$ver"; \
 	echo "Tagged $$ver — run: make publish"
 
 publish:
@@ -46,5 +47,5 @@ publish:
 	if gh release view "$$ver" >/dev/null 2>&1; then \
 		echo "GitHub release $$ver already exists."; \
 	else \
-		gh release create "$$ver" --title "Software stack versions $$ver" --generate-notes; \
+		gh release create "$$ver" --title "$(NAME) $$ver" --generate-notes; \
 	fi
