@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 DOMAIN = "software_stack"
+EVENT_VERSION_CHANGED = f"{DOMAIN}_version_changed"
 CONF_TRACKS = "tracks"
 CONFIG_ENTRY_VERSION = 1
 DEFAULT_SCAN_INTERVAL = 6 * 60 * 60  # 6 h

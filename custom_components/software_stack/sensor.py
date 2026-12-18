@@ -15,6 +15,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from .const import (
     CONF_TRACKS,
     DOMAIN,
+    EVENT_VERSION_CHANGED,
     is_runtime_track,
     runtime_entity_prefixes,
     track_meta,
@@ -155,6 +156,32 @@ class StackReleaseVersionSensor(_StackReleaseSensorBase):
         self._attr_name = self._meta["label"]
         self._attr_icon = self._meta["icon"]
         self._attr_suggested_object_id = f"stack_{track_id}"
+        self._last_reported_version: str | None = None
+
+    @callback
+    def _handle_coordinator_update(self) -> None:
+        new_version = _row(self.coordinator, self._track_id).get("version")
+        old_version = self._last_reported_version
+        if (
+            old_version is not None
+            and new_version
+            and new_version != old_version
+        ):
+            row = _row(self.coordinator, self._track_id)
+            self.hass.bus.async_fire(
+                EVENT_VERSION_CHANGED,
+                {
+                    "entity_id": self.entity_id,
+                    "track_id": self._track_id,
+                    "old_version": old_version,
+                    "new_version": new_version,
+                    "release_date": row.get("release_date"),
+                    "info_url": row.get("info_url"),
+                },
+            )
+        if new_version is not None:
+            self._last_reported_version = str(new_version)
+        self.async_write_ha_state()
 
     @property
     def native_value(self) -> str | None:

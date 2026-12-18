@@ -1,0 +1,71 @@
+blueprint:
+  name: Software stack — nowa wersja
+  description: >
+    Powiadomienie gdy sensor wersji stacku zmieni stan (np. po odświeżeniu integracji).
+    Wybierz sensory wersji (nie „… wydano”). Opcjonalnie dodaj notify.mobile_app_*.
+  domain: automation
+  source_url: https://github.com/Flower7C3/homeassistant-software-stack-releases/blob/main/custom_components/software_stack/blueprints/automation/software_stack_version_changed.yaml
+  author: Flower7C3
+  homeassistant:
+    min_version: 2024.1.0
+  input:
+    version_sensors:
+      name: Sensory wersji
+      description: Sensory z integracji Wersje stacku (np. stack_php_8_3).
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+              integration: software_stack
+          multiple: true
+    notify_action:
+      name: Powiadomienie mobilne (opcjonalnie)
+      default: []
+      selector:
+        action: {}
+    notification_id:
+      name: ID powiadomienia (panel)
+      default: software_stack_version
+      selector:
+        text:
+
+mode: queued
+max: 20
+max_exceeded: silent
+
+trigger:
+  - platform: state
+    entity_id: !input version_sensors
+
+condition:
+  - condition: template
+    value_template: >-
+      {{ '_wydano' not in trigger.entity_id
+         and trigger.from_state is not none
+         and trigger.to_state is not none
+         and trigger.from_state.state not in ['unknown', 'unavailable', 'none', '']
+         and trigger.to_state.state not in ['unknown', 'unavailable', 'none', '']
+         and trigger.from_state.state != trigger.to_state.state }}
+
+action:
+  - variables:
+      entity: "{{ trigger.entity_id }}"
+      label: "{{ state_attr(entity, 'friendly_name') | default(entity, true) }}"
+      track_id: "{{ state_attr(entity, 'track_id') | default('', true) }}"
+      old_ver: "{{ trigger.from_state.state }}"
+      new_ver: "{{ trigger.to_state.state }}"
+      notify_steps: !input notify_action
+  - service: persistent_notification.create
+    data:
+      title: "Stack — nowa wersja"
+      message: >-
+        {{ label }}: {{ old_ver }} → {{ new_ver }}
+        {% if state_attr(entity, 'info_url') %}
+        ({{ state_attr(entity, 'info_url') }})
+        {% endif %}
+      notification_id: !input notification_id
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: "{{ notify_steps | length > 0 }}"
+        sequence: !input notify_action

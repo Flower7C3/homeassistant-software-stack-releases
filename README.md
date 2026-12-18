@@ -48,6 +48,12 @@ Example dashboards are in `dashboards/software_stack.yaml` and `dashboards/softw
 
 In **storage** mode, the integration registers the frontend module automatically. In **YAML** mode, add the module resource shown in the integration logs after restart.
 
+## Version change notifications
+
+**Settings → Automations → Create automation → Import blueprint** — **Software stack — nowa wersja**. Pick version sensors (`sensor.stack_*`, not `*_wydano`); optionally add a `notify.mobile_app_*` action.
+
+Custom automations can listen for event `software_stack_version_changed` (`track_id`, `old_version`, `new_version`, `entity_id`).
+
 ## Column panel
 
 **Settings → Dashboards → Add dashboard** can use the panel YAML, or import `dashboards/software_stack_panel.yaml` (`strategy: custom:software-stack`) for one column per enabled platform with sections expanded.
