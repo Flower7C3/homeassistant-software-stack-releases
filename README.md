@@ -1,44 +1,53 @@
-# homeassistant-stack-releases
+# Software stack versions (Home Assistant)
 
-Integracja Home Assistant: wersje stacku WWW — PHP, Drupal, Node.js, MariaDB, Apache HTTP Server, Nginx (linie minor z harmonogramu EOL, także zakończone).
+Home Assistant custom integration: Web stack release lines — PHP, Drupal, Node.js, MariaDB, Apache HTTP Server, and Nginx — with minor-line versions from upstream feeds and lifecycle data from [endoflife.date](https://endoflife.date/) (including ended-of-life lines).
 
-## Źródła
+## Data sources
 
-- PHP — [php.net releases JSON](https://www.php.net/releases/)
-- Drupal — [Packagist drupal/core](https://packagist.org/packages/drupal/core)
-- Node.js — [nodejs.org/dist/index.json](https://nodejs.org/dist/index.json)
-- MariaDB — [downloads.mariadb.org REST](https://downloads.mariadb.org/rest-api/)
-- Apache — [CHANGES_*](https://downloads.apache.org/httpd/)
-- Nginx — [nginx.org/download](https://nginx.org/download/)
-- Wsparcie / EOL — [endoflife.date](https://endoflife.date/) (`supported_until`, `eol_until`, `is_deprecated`)
+| Track   | Source |
+|--------|--------|
+| PHP    | [php.net releases JSON](https://www.php.net/releases/) |
+| Drupal | [Packagist `drupal/core`](https://packagist.org/packages/drupal/core) |
+| Node.js | [nodejs.org `dist/index.json`](https://nodejs.org/dist/index.json) |
+| MariaDB | [downloads.mariadb.org REST](https://downloads.mariadb.org/rest-api/) |
+| Apache | [httpd `CHANGES_*`](https://downloads.apache.org/httpd/) |
+| Nginx  | [nginx.org/download](https://nginx.org/download/) |
+| Lifecycle | [endoflife.date](https://endoflife.date/) (`supported_until`, `eol_until`, `is_deprecated`) |
 
-## Marketplace (HA 2026.11+)
+## Installation
 
-**Przeglądanie / wyszukiwanie** (`Marketplace → Browse`) pokazuje tylko integracje z [katalogu HACS](https://github.com/hacs/default) — po merge PR tam (review trwa miesiące).
+### HACS (recommended)
 
-Do czasu wpisu w katalogu:
+Until the integration is listed in the [default HACS catalog](https://github.com/hacs/default):
 
-1. **Ustawienia → Marketplace → ⋮ → Własne repozytoria** (Custom repositories)
-2. URL: `https://github.com/Flower7C3/homeassistant-stack-releases`, typ: **Integracja**
-3. Odśwież Marketplace → **Pobierz** przy „Wersje stacku”
+1. **Settings → Marketplace → ⋮ → Custom repositories**
+2. Repository: `https://github.com/Flower7C3/homeassistant-stack-releases`, category: **Integration**
+3. Open **Marketplace**, find **Software stack versions**, and select **Download**
 
-Albo ręcznie: skopiuj `custom_components/software_stack` do `config/custom_components/` i zrestartuj HA.
+### Manual
 
-Konfiguracja: **Dodaj integrację → Wersje stacku** (domena `software_stack`, v2.0). Stary wpis `stack_releases` usuń ręcznie — bez migracji. Encje `sensor.stack_*` zostają po ponownym dodaniu (te same `object_id`).
+1. Copy `custom_components/software_stack` into your Home Assistant `config/custom_components/` directory.
+2. Restart Home Assistant.
 
-**Karty Lovelace:** `custom:software-stack-hub`, `custom:software-stack-platform`, strategia `custom:software-stack`.
+### Configure
 
-## Dashboard
+1. **Settings → Devices & services → Add integration** → **Software stack versions** (domain: `software_stack`).
+2. Enable the platforms you want in the config flow.
 
-**Panel kolumnowy (jak Librus):** **Ustawienia → Panele → Dodaj panel** → *Wersje stacku* / *Software stack versions* — każda włączona platforma w osobnej kolumnie, sekcje zawsze rozwinięte. Import: `dashboards/software_stack_panel.yaml` (`strategy: custom:software-stack`).
+If you previously used `stack_releases`, remove that integration entry manually; there is no automatic migration. Re-adding `software_stack` keeps the same `sensor.stack_*` entity IDs.
 
-Import `dashboards/software_stack.yaml` — klasyczny widok z akordeonem (**Ustawienia → Panele → Import YAML**).
+## Lovelace
 
-- **`custom:software-stack-hub`** — sekcje per platforma (PHP, Drupal, Node.js, MariaDB, Apache, Nginx).
-- **`custom:software-stack-platform`** — jedna platforma na pełny ekran (subview w YAML).
+Custom cards (bundled with the integration):
 
-Lovelace w trybie **storage** rejestruje JS sam. Przy **YAML** dodaj zasób modułu z logów integracji po restarcie HA.
+- `custom:software-stack-hub` — accordion sections per platform
+- `custom:software-stack-platform` — single platform, full view
+- Strategy: `custom:software-stack` — column panel layout
 
-## Wdrożenie (t630)
+Example dashboards are in `dashboards/software_stack.yaml` and `dashboards/software_stack_panel.yaml` (**Settings → Dashboards → Import**).
 
-Kod na serwerze: `opt/smarthome/homeassistant/config/custom_components/software_stack/` — synchronizuj z tym repozytorium.
+In **storage** mode, the integration registers the frontend module automatically. In **YAML** mode, add the module resource shown in the integration logs after restart.
+
+## Column panel
+
+**Settings → Dashboards → Add dashboard** can use the panel YAML, or import `dashboards/software_stack_panel.yaml` (`strategy: custom:software-stack`) for one column per enabled platform with sections expanded.
