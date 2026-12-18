@@ -21,7 +21,7 @@ Home Assistant custom integration: Web stack release lines — PHP, Drupal, Node
 Until the integration is listed in the [default HACS catalog](https://github.com/hacs/default):
 
 1. **Settings → Marketplace → ⋮ → Custom repositories**
-2. Repository: `https://github.com/Flower7C3/homeassistant-stack-releases`, category: **Integration**
+2. Repository: `https://github.com/Flower7C3/homeassistant-software-stack-releases`, category: **Integration**
 3. Open **Marketplace**, find **Software stack versions**, and select **Download**
 
 ### Manual
